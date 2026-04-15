@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heatwave Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🔥 Heatwave Risk Prediction System</h1>
+    <p>Predicting Risks, Protecting Lives</p>
+    <button class="theme-toggle" onclick="toggleTheme()">☀️ Toggle Mode</button>
+    
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('home')">🏠 Home</button>
+        <button class="tab-btn" onclick="switchTab('heatwaves')">🌡️ What are Heatwaves?</button>
+        <button class="tab-btn" onclick="switchTab('precautions')">🛡️ Safety & Precautions</button>
+        <button class="tab-btn" onclick="switchTab('about')">ℹ️ About Project</button>
+    </nav>
+</header>
+
+
+<main>
+    <!-- HOME TAB -->
+    <div id="home" class="tab-content active">
+        <!-- PREDICTION SYSTEM IN THE CENTER -->
+        <section id="prediction-system" class="card">
+            <h2>Risk Prediction System</h2>
+            <form action="/predict" method="post">
+                <div class="input-group">
+                    <label>Region</label>
+                    <input type="text" name="region" placeholder="E.g. Delhi, London, Tokyo" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Age Group</label>
+                    <select name="age" required>
+                        <option value="" disabled selected>Select Age Group</option>
+                        <option value="0">Young</option>
+                        <option value="1">Adult</option>
+                        <option value="2">Senior</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="0">Male</option>
+                        <option value="1">Female</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Humidity</label>
+                    <select name="humidity" required>
+                        <option value="" disabled selected>Select Humidity</option>
+                        <option value="0">Low</option>
+                        <option value="1">Medium</option>
+                        <option value="2">High</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Temperature (°C)</label>
+                    <input type="number" step="any" name="temp" placeholder="E.g. 38.5" required>
+                </div>
+
+                <button type="submit">Analyze Risk</button>
+            </form>
+        </section>
+
+        <!-- PREDICTION HISTORY / ANALYSIS -->
+        {% if history %}
+        <section id="prediction-history" class="card" style="max-width: 1000px; overflow-x: auto;">
+            <h2>Analysis History</h2>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Region</th>
+                        <th>Temp</th>
+                        <th>Humidity</th>
+                        <th>Age</th>
+                        <th>Risk Level</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in history %}
+                    <tr>
+                        <td>{{ record.region }}</td>
+                        <td>{{ record.temp }}</td>
+                        <td>{{ record.humidity }}</td>
+                        <td>{{ record.age }}</td>
+                        <td class="{% if 'High' in record.risk %}risk-high{% elif 'Medium' in record.risk %}risk-medium{% else %}risk-low{% endif %}"><strong>{{ record.risk }}</strong></td>
+                        <td>
+                            <form action="{{ url_for('delete_history', index=loop.index0) }}" method="POST" style="margin:0;">
+                                <button type="submit" style="background:rgba(239, 68, 68, 0.2); color:#ef4444; border:1px solid #ef4444; padding:5px 12px; margin:0; font-size:0.8rem; border-radius:6px; cursor:pointer;" onmouseover="this.style.background='#ef4444'; this.style.color='white'" onmouseout="this.style.background='rgba(239, 68, 68, 0.2)'; this.style.color='#ef4444'">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        {% endif %}
+
+        <div class="grid-layout">
+            <!-- SURVEY INSIGHTS (LIVE CHART.JS) -->
+            <section id="survey-insights" class="card">
+                <h2>Survey Insights</h2>
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <canvas id="chart1"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="chart2"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="chart3"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTERACTIVE MAP -->
+            <section id="interactive-map" class="card">
+                <h2>Interactive Map</h2>
+                <div class="map-container">
+                    <iframe 
+                       src="{{ url_for('static', filename='map.html') }}?v={{ cache_bust }}">
+                    </iframe>
+                </div>
+            </section>
+        </div>
+    </div> <!-- END HOME TAB -->
+
+    <!-- HEATWAVES EDUCATIONAL TAB -->
+    <div id="heatwaves" class="tab-content">
+        <section class="card" style="max-width: 900px; line-height: 1.8;">
+            <h2>Understanding Heatwaves</h2>
+            <p><strong>Definition:</strong> A heatwave is a period of excessively hot weather, which may be accompanied by high humidity, especially in oceanic climate countries. While definitions vary, a common benchmark is a period of several days where temperatures are significantly above the historical averages for a region.</p>
+            <br>
+            <h3>Primary Causes</h3>
+            <ul style="padding-left: 20px; color: var(--text-muted);">
+                <li><strong>High-Pressure Systems:</strong> Trapped stationary highly compressed air masses that force air downwards prevents cloud formation.</li>
+                <li><strong>Climate Change:</strong> Rising global average temperatures have made extreme weather anomalies much more frequent and significantly more intense over recent decades.</li>
+                <li><strong>Urban Heat Island Effect:</strong> Concrete, asphalt, and machinery in cities absorb and artificially trap natural heat, causing urban centers to be substantially hotter than surrounding rural areas.</li>
+            </ul>
+            <br>
+            <h3>The Hidden Dangers</h3>
+            <p>Unlike violent storms, heatwaves are "silent killers." Overheating inherently disrupts the body's natural cardiovascular cooling systems, resulting in severely threatening conditions such as heat exhaustion, dehydration, and potentially fatal heatstroke if medical relief isn't administered rapidly.</p>
+        </section>
+    </div>
+
+    <!-- PRECAUTIONS TAB -->
+    <div id="precautions" class="tab-content">
+        <section class="card" style="max-width: 900px; line-height: 1.8;">
+            <h2>Safety & Precautions</h2>
+            <p>Protecting yourself during a severe heatwave is entirely manageable through preemptive planning. Familiarize yourself with the core pillars of heat survival:</p>
+            <br>
+            <div class="grid-layout" style="gap: 20px;">
+                <div class="precaution-card">
+                    <h3 style="color:var(--primary); margin-top:0;">💧 Intense Hydration</h3>
+                    <p style="color:var(--text-muted); font-size: 0.95rem;">Drink plenty of water consistently throughout the day, even before you feel thirsty. Avoid alcohol, heavy caffeine, or highly sugared beverages as they actively dehydrate the body.</p>
+                </div>
+                <div class="precaution-card">
+                    <h3 style="color:var(--primary); margin-top:0;">🏠 Seek Cool Shelters</h3>
+                    <p style="color:var(--text-muted); font-size: 0.95rem;">Remain indoors in air-conditioned environments as much as possible. If a power grid fails or AC isn't available, rely on public cooling centers, heavily shaded areas, cold baths, and circulating fans.</p>
+                </div>
+                <div class="precaution-card">
+                    <h3 style="color:var(--primary); margin-top:0;">👕 Proper Clothing</h3>
+                    <p style="color:var(--text-muted); font-size: 0.95rem;">Wear extremely loose-fitting, lightweight, and light-colored garments. Dark colors inevitably absorb intense thermal radiation from the sun.</p>
+                </div>
+                <div class="precaution-card">
+                    <h3 style="color:var(--primary); margin-top:0;">⚠️ Timing Activities</h3>
+                    <p style="color:var(--text-muted); font-size: 0.95rem;">Never exercise outdoors during the peak heat hours of 11:00 AM to 4:00 PM. Schedule any intensive physical responsibilities for the early dawn or twilight hours when the sun is down.</p>
+                </div>
+            </div>
+            <br>
+            <h3>Identify Vulnerable Populations</h3>
+            <p>Always maintain contact and frequently check in on elderly neighbors, young infants, and those with pre-existing cardio-respiratory medical conditions, as they are disproportionately at the highest risk for sudden catastrophic health events during heatwaves.</p>
+        </section>
+    </div>
+
+    <!-- ABOUT PROJECT TAB -->
+    <div id="about" class="tab-content">
+        <section class="card" style="max-width: 900px; text-align: center;">
+            <h2>About Project</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted);">
+                The <strong>Heatwave Risk Prediction System</strong> is an analytical architectural tool designed to estimate threat levels and risk exposure concerning rapidly rising heatwaves. 
+                <br><br>
+                It accurately integrates real-time custom demographic factors such as <strong>Age Group</strong>, <strong>Biological Gender</strong>, <strong>Humidity Environment</strong>, and <strong>Meteorological Temperature</strong> to algorithmically output heuristic risk assessments immediately, aiding in civic safety, tracking metrics with dynamic charts, and encouraging robust geographic proactive precautions.
+            </p>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <p>Stay Safe • Stay Hydrated</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const rawChartData = '{{ chart_data | safe }}';
+    let chartDataObj = {};
+    if (rawChartData && rawChartData.trim() !== '') {
+        try {
+            chartDataObj = JSON.parse(rawChartData);
+        } catch (e) {
+            console.error("Error parsing chart data", e);
+        }
+    }
+
+    // Theme Configuration
+    const themeBtn = document.querySelector('.theme-toggle');
+    
+    // Setup precise hex colors for our risk keys
+    const bgColorKeys = { 'Low Risk': '#38bdf8', 'Medium Risk': '#eab308', 'High Risk': '#ec4899' };
+
+    function renderCharts() {
+        // Destroy existing to allow re-render on theme change
+        Chart.helpers.each(Chart.instances, function(instance){
+            instance.destroy();
+        });
+
+        // Set global text color for charts based on theme via computed style CSS var
+        const txtColor = getComputedStyle(document.body).getPropertyValue('--text-color').trim() || '#e2e8f0';
+        Chart.defaults.color = txtColor;
+        Chart.defaults.borderColor = getComputedStyle(document.body).getPropertyValue('--border-color').trim() || 'rgba(255,255,255,0.1)';
+
+        const riskLabels = ['Low Risk', 'Medium Risk', 'High Risk'];
+        
+        // Helper to format dataset configurations based on chart_data category
+        function createDatasets(categoryData, labels) {
+            return riskLabels.map(risk => ({
+                label: risk,
+                data: labels.map(lbl => categoryData[lbl][risk] || 0),
+                backgroundColor: bgColorKeys[risk],
+            }));
+        }
+
+        // CHART 1: Temp Bins
+        const tempLabels = ['<35°C', '35-40°C', '>40°C'];
+        new Chart(document.getElementById('chart1').getContext('2d'), {
+            type: 'bar',
+            data: { labels: tempLabels, datasets: createDatasets(chartDataObj.temp_bins, tempLabels) },
+            options: { maintainAspectRatio: false, plugins: { title: { display: true, text: 'Temperature Dist by Risk', color: txtColor } }, responsive: true }
+        });
+
+        // CHART 2: Age
+        const ageLabels = ['Young', 'Adult', 'Senior'];
+        new Chart(document.getElementById('chart2').getContext('2d'), {
+            type: 'bar',
+            data: { labels: ageLabels, datasets: createDatasets(chartDataObj.age, ageLabels) },
+            options: { maintainAspectRatio: false, plugins: { title: { display: true, text: 'Risk by Age Group', color: txtColor } }, responsive: true }
+        });
+
+        // CHART 3: Gender
+        const genderLabels = ['Male', 'Female'];
+        new Chart(document.getElementById('chart3').getContext('2d'), {
+            type: 'bar',
+            data: { labels: genderLabels, datasets: createDatasets(chartDataObj.gender, genderLabels) },
+            options: { maintainAspectRatio: false, plugins: { title: { display: true, text: 'Risk Graph (Gender)', color: txtColor } }, responsive: true }
+        });
+    }
+
+    function updateThemeBtn() {
+        if(document.body.classList.contains('light-mode')) {
+            themeBtn.innerText = "🌙 Dark Mode";
+        } else {
+            themeBtn.innerText = "☀️ Light Mode";
+        }
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        updateThemeBtn();
+        renderCharts(); // Re-render to catch CSS variables updates
+    }
+    
+    // Tab Switching Logic
+    function switchTab(tabId) {
+        // Remove active class from all tabs and contents
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked tab and target content
+        document.querySelector(`.tab-btn[onclick*="${tabId}"]`).classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+        
+        // Re-render chart if navigating back to home view ensuring canvas sizing works
+        if(tabId === 'home') {
+            renderCharts();
+        }
+    }
+    
+    // Initial Load checks
+    if(localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light-mode');
+    }
+    updateThemeBtn();
+    
+    // Initialize Home state
+    setTimeout(() => { renderCharts(); }, 100);
+</script>
+
+</body>
+</html>
