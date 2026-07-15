@@ -1,62 +1,67 @@
-# Heatwaves Preparedness, Precaution System
+## Heatwaves Preparedness & Precaution System
 
-This is a machine learning-based project that predicts heatwave risk based on survey data such as age, gender, humidity, and temperature. The project features a Flask web application, interactive maps, and visual survey insights.
+## Project Overview
+
+The Heatwaves Preparedness & Precaution System is a machine learning-based web application that predicts the risk of heatwaves based on user-provided information such as Age Group, Gender, Humidity, and Temperature. The system uses a pre-trained Logistic Regression model to classify whether a user is at High Risk or Low Risk of heatwave exposure.
+
+The project is developed using Python, Flask, and Scikit-learn, providing a simple and user-friendly interface for instant predictions. It also includes data analysis and visualization performed using Jupyter Notebook.
+
+## Features
+
+Predicts heatwave risk using a Machine Learning model.
+User-friendly Flask web interface.
+Instant prediction of High Risk or Low Risk.
+Data visualization and exploratory analysis.
+Responsive and easy-to-use interface.
+
+## Technologies Used
+
+Python
+Flask
+Scikit-learn
+Pandas
+NumPy
+Matplotlib
+HTML
+CSS
 
 ## Project Structure
-- `app.py`: The main Flask server application.
-- `model.pkl`: A pre-trained Logistic Regression model to predict heatwave risk.
-- `Untitled.ipynb`: The Jupyter Notebook containing the data exploration, model training, and visualization code.
-- `templates/`: Contains HTML files specifically `index.html` for the user interface.
-- `static/`: Stores CSS (`style.css`), images, and other static assets.
 
-## Prerequisites
-- Python 3.8+ installed on your system.
+Heatwaves-Preparedness-Precaution-System
+│
+├── app.py                  # Main Flask application
+├── model.pkl               # Pre-trained Logistic Regression model
+├── Heatwave_Model.ipynb    # Data preprocessing, EDA, model training & visualization
+├── templates/
+│   └── index.html          # User Interface
+├── static/
+│   ├── style.css           # Stylesheet
+│   └── images/             # Images and other static assets
+└── README.md
 
-## Setup Instructions (Compilation / Installation)
+## How To Use
 
-1. **Open your terminal** and navigate to your project directory.
-   ```bash
-   cd /Users/devanshgupta/Desktop/Project
-   ```
+1. Open the deployed web application.
+2. Enter the required details:
+    Age Group
+    Gender
+    Humidity
+    Temperature
+3. Click Predict Risk.
+4. The application will display the prediction as:
+    High Risk ⚠️
+    Low Risk ✅
 
-2. **Create a virtual environment (Recommended)**
-   ```bash
-   python3 -m venv venv
-   ```
+## Machine Learning Model
 
-3. **Activate the virtual environment**
-   - On macOS/Linux:
-     ```bash
-     source venv/bin/activate
-     ```
-   - On Windows:
-     ```bash
-     venv\Scripts\activate
-     ```
+1. Algorithm: Logistic Regression
+2. Task: Binary Classification
+3. Input Features: Age Group, Gender, Humidity, Temperature
+4. Output: High Risk / Low Risk
 
-4. **Install the required dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Future Enhancements
 
-## Execution Instructions
-
-1. **Start the Flask Application**
-   Make sure you are in the project folder with your virtual environment activated, then run:
-   ```bash
-   python3 app.py
-   ```
-
-2. **Access the Web Interface**
-   Open your preferred web browser and navigate to:
-   [http://127.0.0.1:5000](http://127.0.0.1:5000)
-
-3. **Use the Application**
-   - Fill in the form fields (Age Group, Gender, Humidity level, Temperature).
-   - Click "**Predict Risk**". The system will process your input using the `model.pkl` machine learning model and instantly show whether the risk is "**High Risk ⚠️**" or "**Low Risk ✅**".
-
-## Exploring Data & Model Training
-To explore the dataset and see how the model was created:
-1. Ensure jupyter is installed (included in `requirements.txt`).
-2. Run `jupyter notebook` in your terminal.
-3. Open `Untitled.ipynb` from the notebook tree to review the EDA (Exploratory Data Analysis) and ML model pipeline.
+Integration of real-time weather data.
+Location-based heatwave prediction.
+Advanced machine learning models for improved accuracy.
+Interactive dashboards with additional analytics.
