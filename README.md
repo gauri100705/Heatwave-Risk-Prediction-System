@@ -36,13 +36,10 @@ Heatwaves-Preparedness-Precaution-System
 ├── Heatwave_Model.ipynb    # Data preprocessing, EDA, model training & visualization
 
 ├── templates/
-
 └── index.html          # User Interface
 
 ├── static/
-
 ├── style.css           # Stylesheet
-
 └── images/             # Images and other static assets
 
 └── README.md
